@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lista de Deseos Navideña 🎁✨</title>
+  <style>
+    :root {
+      --rojo: #dc2626;
+      --rojo-oscuro: #7f1d1d;
+      --verde: #16a34a;
+      --verde-oscuro: #064e3b;
+      --blanco: #ffffff;
+      --dorado: #fbbf24;
+      --dorado-fuerte: #f59e0b;
+      --texto-oscuro: #1e1b4b;
+      --panel: rgba(255, 255, 255, 0.96);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(251, 191, 36, 0.35), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(34, 197, 94, 0.4), transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(239, 68, 68, 0.35), transparent 50%),
+        linear-gradient(155deg, var(--rojo-oscuro) 0%, #991b1b 38%, var(--verde-oscuro) 100%);
+      color: var(--texto-oscuro);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .floating-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .doodle {
+      position: absolute;
+      font-size: 1.85rem;
+      opacity: 0.7;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+      animation: floatDoodle 5s ease-in-out infinite alternate;
+    }
+
+    .doodle:nth-child(odd) {
+      animation-direction: alternate-reverse;
+    }
+
+    @keyframes floatDoodle {
+      0% { transform: translateY(0px) rotate(-8deg) scale(1); }
+      100% { transform: translateY(-14px) rotate(10deg) scale(1.1); }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -18px;
+      z-index: 2;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.18);
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-20px) translateX(0px) rotate(0deg);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(52vh) translateX(18px) rotate(360deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(108vh) translateX(-18px) rotate(740deg);
+        opacity: 0.2;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--panel);
+      border: 4px solid var(--dorado);
+      border-radius: 30px;
+      padding: 26px 20px;
+      box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.45),
+        0 0 0 5px rgba(22, 163, 74, 0.35),
+        inset 0 0 24px rgba(251, 191, 36, 0.18);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .festive-strip {
+      font-size: 1.4rem;
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--rojo), var(--verde));
+      color: var(--blanco);
+      border: 2px solid var(--dorado);
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      color: var(--rojo);
+      text-shadow: 1px 1px 0 var(--dorado);
+    }
+
+    p.subtitle {
+      font-size: 0.92rem;
+      color: #334155;
+      font-weight: 500;
+      line-height: 1.45;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+      margin-bottom: 7px;
+      padding-left: 4px;
+    }
+
+    select, textarea {
+      width: 100%;
+      padding: 14px 15px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+      background-color: var(--blanco);
+      border: 3px solid var(--verde);
+      border-radius: 18px;
+      outline: none;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.14);
+      transition: all 0.2s ease;
+    }
+
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc2626' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 19px;
+      padding-right: 42px;
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+      font-weight: 600;
+      line-height: 1.42;
+    }
+
+    select:focus, textarea:focus {
+      border-color: var(--rojo);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.45);
+    }
+
+    .btn-green {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 18px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--verde), #15803d);
+      color: var(--blanco);
+      border: 2px solid var(--dorado);
+      box-shadow: 0 10px 20px -6px rgba(22, 163, 74, 0.45);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-green:active {
+      transform: scale(0.97);
+    }
+
+    .btn-green:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--verde-oscuro);
+      min-height: 22px;
+    }
+
+    .saved-preview {
+      margin-top: 16px;
+      background: rgba(254, 240, 138, 0.35);
+      border: 2px dashed var(--verde);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+    }
+
+    .saved-preview-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--verde-oscuro);
+      margin-bottom: 6px;
+    }
+
+    .saved-preview-text {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--texto-oscuro);
+      white-space: pre-line;
+      line-height: 1.42;
+    }
+
+    .sync-pill {
+      margin-top: 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--verde-oscuro);
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.3);
+      border-radius: 999px;
+      padding: 5px 12px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-layer" aria-hidden="true">
+    <div class="doodle" style="top: 6%; left: 6%;">🎄</div>
+    <div class="doodle" style="top: 8%; right: 8%;">🎅</div>
+    <div class="doodle" style="top: 24%; left: 4%;">⭐</div>
+    <div class="doodle" style="top: 28%; right: 5%;">🎁</div>
+    <div class="doodle" style="bottom: 24%; left: 5%;">🔔</div>
+    <div class="doodle" style="bottom: 20%; right: 6%;">❄️</div>
+    <div class="doodle" style="bottom: 7%; left: 9%;">👨‍👩‍👧‍👦</div>
+    <div class="doodle" style="bottom: 8%; right: 9%;">🥳</div>
+  </div>
+
+  <div class="container">
+    <div class="festive-strip">🎁✨🎄🎅🔔</div>
+    <div class="badge">✨ Lista de Deseos Familiar ✨</div>
+    <h1>¿Qué te gustaría recibir?</h1>
+    <p class="subtitle">
+      Elige tu nombre para escribir o editar lo que deseas que te regalen en el intercambio, o revisa los deseos de cualquier familiar.
+    </p>
+
+    <div class="form-group">
+      <label for="wishPersonSelect">👤 Selecciona un nombre:</label>
+      <select id="wishPersonSelect">
+        <option value="">-- Toca para elegir tu nombre --</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="wishTextarea">🎁 Escribe tus ideas de regalo:</label>
+      <textarea id="wishTextarea" placeholder="Ej.: Perfume, camisa talla M, gorra, chocolates o algún detalle navideño..."></textarea>
+    </div>
+
+    <button type="button" class="btn-green" id="saveWishBtn" disabled>
+      💾 Guardar lista de deseos
+    </button>
+
+    <div class="status-msg" id="wishStatusMsg"></div>
+
+    <div class="saved-preview" id="savedPreview">
+      <div class="saved-preview-title">📌 Guardado actualmente en vivo:</div>
+      <div class="saved-preview-text" id="savedPreviewText">Selecciona un nombre para ver lo que tiene guardado.</div>
+    </div>
+
+    <div class="sync-pill">🟢 Sincronizado en tiempo real</div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      set
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDCi47PM5HDlnQhZC9WrElaWJP-a0G3dgI",
+      authDomain: "intercambio-2026-4e77c.firebaseapp.com",
+      databaseURL: "https://intercambio-2026-4e77c-default-rtdb.firebaseio.com",
+      projectId: "intercambio-2026-4e77c",
+      storageBucket: "intercambio-2026-4e77c.firebasestorage.app",
+      messagingSenderId: "260260928691",
+      appId: "1:260260928691:web:9952c1918c6ea5a136a4c6",
+      measurementId: "G-JGZB16Y1K0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const deseosRef = ref(db, "deseos_familiares_2026");
+
+    const ADULTOS = ["Yureimys", "Yurelis", "Haydee", "Williams", "José", "Yuriannys"];
+    const NINOS = ["Daniel", "Daniela", "Sarahy", "Jesús"];
+
+    const wishPersonSelect = document.getElementById("wishPersonSelect");
+    const wishTextarea = document.getElementById("wishTextarea");
+    const saveWishBtn = document.getElementById("saveWishBtn");
+    const wishStatusMsg = document.getElementById("wishStatusMsg");
+    const savedPreviewText = document.getElementById("savedPreviewText");
+
+    let deseosGuardados = {};
+
+    function poblarNombres() {
+      wishPersonSelect.innerHTML = '<option value="">-- Toca para elegir tu nombre --</option>';
+
+      const grupoA = document.createElement("optgroup");
+      grupoA.label = "🎄 Adultos";
+      ADULTOS.forEach(nombre => {
+        const opt = document.createElement("option");
+        opt.value = nombre;
+        opt.textContent = nombre;
+        grupoA.appendChild(opt);
+      });
+      wishPersonSelect.appendChild(grupoA);
+
+      const grupoN = document.createElement("optgroup");
+      grupoN.label = "🎁 Niños";
+      NINOS.forEach(nombre => {
+        const opt = document.createElement("option");
+        opt.value = nombre;
+        opt.textContent = nombre;
+        grupoN.appendChild(opt);
+      });
+      wishPersonSelect.appendChild(grupoN);
+    }
+
+    poblarNombres();
+
+    function actualizarVistaPersona(sincronizarTexto = false) {
+      const persona = wishPersonSelect.value;
+      if (!persona) {
+        saveWishBtn.disabled = true;
+        if (sincronizarTexto) {
+          wishTextarea.value = "";
+        }
+        savedPreviewText.textContent = "Selecciona un nombre para ver lo que tiene guardado.";
+        return;
+      }
+
+      saveWishBtn.disabled = false;
+      const textoActual = (deseosGuardados[persona] || "").trim();
+
+      if (sincronizarTexto) {
+        wishTextarea.value = textoActual;
+      }
+
+      savedPreviewText.textContent = textoActual
+        ? `${persona}: ${textoActual}`
+        : `${persona} aún no ha guardado ninguna idea de regalo.`;
+    }
+
+    onValue(deseosRef, (snapshot) => {
+      deseosGuardados = snapshot.val() || {};
+      actualizarVistaPersona(false);
+    });
+
+    wishPersonSelect.addEventListener("change", () => {
+      wishStatusMsg.textContent = "";
+      actualizarVistaPersona(true);
+    });
+
+    saveWishBtn.addEventListener("click", async () => {
+      const persona = wishPersonSelect.value;
+      if (!persona) return;
+
+      const textoLimpio = wishTextarea.value.trim();
+      saveWishBtn.disabled = true;
+      wishStatusMsg.textContent = "Guardando...";
+
+      try {
+        await set(ref(db, `deseos_familiares_2026/${persona}`), textoLimpio);
+        deseosGuardados[persona] = textoLimpio;
+        actualizarVistaPersona(false);
+        wishStatusMsg.textContent = textoLimpio
+          ? `✅ ¡Listo! Se guardaron los deseos de ${persona}.`
+          : `🗑️ Deseos de ${persona} limpiados.`;
+      } catch (e) {
+        wishStatusMsg.textContent = "❌ No se pudo guardar. Revisa tu conexión.";
+      } finally {
+        saveWishBtn.disabled = false;
+      }
+    });
+
+    const PALETA_CONFETI = ["#ef4444", "#dc2626", "#16a34a", "#22c55e", "#ffffff", "#fbbf24", "#f59e0b"];
+
+    function crearPiezaConfeti() {
+      const piece = document.createElement("div");
+      piece.className = "confetti-piece";
+      piece.style.left = Math.random() * 100 + "vw";
+      piece.style.backgroundColor = PALETA_CONFETI[Math.floor(Math.random() * PALETA_CONFETI.length)];
+      piece.style.width = (Math.random() * 8 + 8) + "px";
+      piece.style.height = (Math.random() * 6 + 6) + "px";
+      piece.style.borderRadius = Math.random() > 0.45 ? "999px" : "2px";
+
+      const duracion = Math.random() * 3.5 + 3.2;
+      piece.style.animationDuration = duracion + "s";
+
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), (duracion + 0.3) * 1000);
+    }
+
+    setInterval(crearPiezaConfeti, 260);
+  </script>
+</body>
+</html>
